@@ -51,7 +51,7 @@ public class ControladorUsuario {
         };
 
         if (! usuario.getPassword().equals(usuario.getConfirmPassword())){
-            validaciones.rejectValue("password", "passwordNoCoincide", "Las contraseñas no coinciden");
+            validaciones.rejectValue("confirmPassword", "passwordNoCoincide", "Las contraseñas no coinciden");
         }
         if (validaciones.hasErrors()){
             modelo.addAttribute("usuarioLogin", new LoginUsuario());
@@ -69,19 +69,25 @@ public class ControladorUsuario {
                                 HttpSession sesion,
                                 Model modelo){
 
-        if (this.servicioUsuarios.obtenerPorNombreUsuario(login.getNombreUsuario()) == null){
+        Usuario usuario = this.servicioUsuarios.obtenerPorNombreUsuario(login.getNombreUsuario());
+
+        if (usuario == null){
             validaciones.rejectValue("nombreUsuario", "usuarioIncorrecto", "Ese nombre de usuario no existe");
+        } else {
+
+            if (!BCrypt.checkpw(login.getPassword(), usuario.getPassword())){
+                validaciones.rejectValue("password", "contraseñaIncorrecta", "La contraseña es incorrecta");
+            }
+
         }
 
-        if (!BCrypt.checkpw(login.getPassword(), this.servicioUsuarios.obtenerPorNombreUsuario(login.getNombreUsuario()).getPassword())){
-            validaciones.rejectValue("password", "contraseñaIncorrecta", "La contraseña es incorrecta");
-        }
+        
         if (validaciones.hasErrors()){
             modelo.addAttribute("nuevoUsuario", new Usuario());
             return "index";
         }
 
-        sesion.setAttribute("usuarioActual", this.servicioUsuarios.obtenerPorNombreUsuario(login.getNombreUsuario()));
+        sesion.setAttribute("usuarioActual", usuario);
         return "redirect:/inicio";
     }
 }
