@@ -10,7 +10,7 @@
     <title>Document</title>
 </head>
 <body>
-    <c:form action="" method="POST" modelAttribute="nuevoUsuario">
+    <form:form action="/procesa/registro" method="POST" modelAttribute="nuevoUsuario">
         <div>
             <form:label path="usuario">Usuario: </form:label>
             <form:input path="usuario" type="text"></form:input>
@@ -46,6 +46,25 @@
             <form:input path="fechaNacimiento" type="date"></form:input>
             <form:errors path="fechaNacimiento"/>
         </div>
-    </c:form>
+        <button>
+            Registrarse
+        </button>
+    </form:form>
+    <br>
+    <form:form action="/procesa/login" method="POST" modelAttribute="usuarioLogin">
+        <div>
+            <form:label path="usuario">Usuario: </form:label>
+            <form:input path="usuario" type="text"></form:input>
+            <form:errors path="usuario"/>
+        </div>
+        <div>
+            <form:label path="pass">Contraseña: </form:label>
+            <form:input path="pass" type="password"></form:input>
+            <form:errors path="pass"/>
+        </div>
+        <button>
+            Login
+        </button>
+    </form:form>
 </body>
 </html>
