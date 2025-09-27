@@ -45,18 +45,15 @@ public class ControladorUsuario {
                                     BindingResult validaciones,
                                     HttpSession sesion,
                                     Model modelo){
-        if (validaciones.hasErrors()){
-            modelo.addAttribute("usuarioLogin", new LoginUsuario());
-            return "index";
-        }
+        
         if (this.servicioUsuarios.obtenerPorNombreUsuario(usuario.getNombreUsuario()) != null){
             validaciones.rejectValue("nombreUsuario", "usuarioOcupado", "Elije otro nombre de usuario");
-            modelo.addAttribute("usuarioLogin", new LoginUsuario());
-            return "index";
         };
 
         if (! usuario.getPassword().equals(usuario.getConfirmPassword())){
             validaciones.rejectValue("password", "passwordNoCoincide", "Las contraseñas no coinciden");
+        }
+        if (validaciones.hasErrors()){
             modelo.addAttribute("usuarioLogin", new LoginUsuario());
             return "index";
         }
@@ -71,18 +68,15 @@ public class ControladorUsuario {
                                 BindingResult validaciones,
                                 HttpSession sesion,
                                 Model modelo){
-        if (validaciones.hasErrors()){
-            modelo.addAttribute("nuevoUsuario", new Usuario());
-            return "index";
-        }
+
         if (this.servicioUsuarios.obtenerPorNombreUsuario(login.getNombreUsuario()) == null){
             validaciones.rejectValue("nombreUsuario", "usuarioIncorrecto", "Ese nombre de usuario no existe");
-            modelo.addAttribute("nuevoUsuario", new Usuario());
-            return "index";
         }
 
         if (!BCrypt.checkpw(login.getPassword(), this.servicioUsuarios.obtenerPorNombreUsuario(login.getNombreUsuario()).getPassword())){
             validaciones.rejectValue("password", "contraseñaIncorrecta", "La contraseña es incorrecta");
+        }
+        if (validaciones.hasErrors()){
             modelo.addAttribute("nuevoUsuario", new Usuario());
             return "index";
         }
