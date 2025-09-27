@@ -1,20 +1,22 @@
 package com.joaco_orbit.registro_login.modelos;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 public class LoginUsuario {
-    @Email (message = "Introduce un email válido")
-    private String email;
+    @NotBlank (message = "el nombre de usuario no puede estar vacio")
+    private String nombreUsuario;
+    @NotBlank(message = "La contraseña no puede estar vacia")
     private String password;
 
     public LoginUsuario(){}
 
-    public String getEmail() {
-        return email;
+    public String getNombreUsuario() {
+        return nombreUsuario;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setNombreUsuario(String email) {
+        this.nombreUsuario = email;
     }
 
     public String getPassword() {

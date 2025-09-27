@@ -1,5 +1,6 @@
 package com.joaco_orbit.registro_login.servicios;
 
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +20,15 @@ public class ServicioUsuarios {
         return this.repositorioUsuarios.findById(id).orElse(null);
     }
 
-    public void guardarUsuario(Usuario usuario){
-        this.repositorioUsuarios.save(usuario);
+    public Usuario obtenerPorNombreUsuario(String nombreUsuario){
+        return this.repositorioUsuarios.findByNombreUsuario(nombreUsuario);
+    }
+
+    public Usuario guardarUsuario(Usuario usuario){
+        String passEncriptada = BCrypt.hashpw(usuario.getPassword(), BCrypt.gensalt());
+        usuario.setPassword(passEncriptada);
+        
+        return this.repositorioUsuarios.save(usuario);
+
     }
 }

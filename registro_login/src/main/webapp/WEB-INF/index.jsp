@@ -10,26 +10,27 @@
     <title>Document</title>
 </head>
 <body>
+    <h2>Registro</h2>
     <form:form action="/procesa/registro" method="POST" modelAttribute="nuevoUsuario">
         <div>
-            <form:label path="usuario">Usuario: </form:label>
-            <form:input path="usuario" type="text"></form:input>
-            <form:errors path="usuario"/>
+            <form:label path="nombreUsuario">Usuario: </form:label>
+            <form:input path="nombreUsuario" type="text"></form:input>
+            <form:errors path="nombreUsuario"/>
         </div>
         <div>
-            <form:label path="pass">Contraseña: </form:label>
-            <form:input path="pass" type="password"></form:input>
-            <form:errors path="pass"/>
+            <form:label path="password">Contraseña: </form:label>
+            <form:input path="password" type="password"></form:input>
+            <form:errors path="password"/>
         </div>
         <div>
-            <form:label path="confirmarPass">Confirmar Contraseña: </form:label>
-            <form:input path="confirmarPass" type="password"></form:input>
-            <form:errors path="confirmarPass"/>
+            <form:label path="confirmPassword">Confirmar Contraseña: </form:label>
+            <form:input path="confirmPassword" type="password"></form:input>
+            <form:errors path="confirmPassword"/>
         </div>
         <div>
-            <form:label path="correo">Correo: </form:label>
-            <form:input path="correo" type="email"></form:input>
-            <form:errors path="correo"/>
+            <form:label path="email">Correo: </form:label>
+            <form:input path="email" type="email"></form:input>
+            <form:errors path="email"/>
         </div>
         <div>
             <form:label path="nombre">Nombre: </form:label>
@@ -51,16 +52,17 @@
         </button>
     </form:form>
     <br>
+    <h2>Login</h2>
     <form:form action="/procesa/login" method="POST" modelAttribute="usuarioLogin">
         <div>
-            <form:label path="usuario">Usuario: </form:label>
-            <form:input path="usuario" type="text"></form:input>
-            <form:errors path="usuario"/>
+            <form:label path="nombreUsuario">Nombre de Usuario: </form:label>
+            <form:input path="nombreUsuario" type="text"></form:input>
+            <form:errors path="nombreUsuario"/>
         </div>
         <div>
-            <form:label path="pass">Contraseña: </form:label>
-            <form:input path="pass" type="password"></form:input>
-            <form:errors path="pass"/>
+            <form:label path="password">Contraseña: </form:label>
+            <form:input path="password" type="password"></form:input>
+            <form:errors path="password"/>
         </div>
         <button>
             Login

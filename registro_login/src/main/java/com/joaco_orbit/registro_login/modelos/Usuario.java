@@ -17,6 +17,7 @@ import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -28,7 +29,8 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Size(min = 3, max = 15, message = "El nombre debe tener entre 3 y 15 carácteres")
+    @Column(name = "nombre_usuario")
+    @Size(min = 3, max = 15, message = "El nombre de usuario debe tener entre 3 y 15 carácteres")
     private String nombreUsuario;
     @Size(min = 8, message = "La contraseña debe tener al menos 8 carácteres")
     @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{8,}$", message = "La contraseña necesita incluir al menos una letra mayúscula, una letra minúscula y un número")
@@ -36,13 +38,17 @@ public class Usuario {
     @Transient
     private String confirmPassword;
     @Email (message = "Ingrese un email válido.")
+    @NotBlank(message = "El correo no puede estar vacio")
     private String email;
     @Pattern(regexp = "^[^0-9]*$", message = "El nombre no puede contener números.")
+    @Size (min = 3, message = "Debe tener al menos 3 carácteres")
     private String nombre;
     @Pattern(regexp = "^[^0-9]*$", message = "El apellido no puede contener números.")
+    @Size (min = 3, message = "Debe tener al menos 3 carácteres")
     private String apellido;
+    @Column(name = "fecha_nacimiento")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @Past
+    @Past(message = "Ingrese una fecha anterior")
     private LocalDate fechaNacimiento;
     
     @Temporal(TemporalType.TIMESTAMP)

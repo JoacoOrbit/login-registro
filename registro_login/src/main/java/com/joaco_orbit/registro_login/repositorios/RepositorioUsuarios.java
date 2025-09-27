@@ -7,5 +7,5 @@ import com.joaco_orbit.registro_login.modelos.Usuario;
 
 @Repository
 public interface RepositorioUsuarios extends CrudRepository<Usuario, Long> {
-    
+    Usuario findByNombreUsuario (String nombreUsuario);
 }
