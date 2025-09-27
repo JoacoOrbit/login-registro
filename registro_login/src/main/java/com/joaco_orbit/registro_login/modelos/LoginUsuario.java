@@ -1,6 +1,5 @@
 package com.joaco_orbit.registro_login.modelos;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public class LoginUsuario {
